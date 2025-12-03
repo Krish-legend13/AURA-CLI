@@ -1,0 +1,150 @@
+============================================================
+           SECURITY AUDIT REPORT
+============================================================
+Scan ID: d6223c8d
+Date: 2025-12-03T16:28:08.325301
+Tool: AUDIT Security Scanner
+
+SCAN SUMMARY:
+----------------------------------------
+Total Findings: 21
+Critical Findings: 0
+Warning Findings: 11
+Info Findings: 10
+Risk Level: MEDIUM
+
+CIS BENCHMARK RECOMMENDATIONS:
+----------------------------------------
+Based on Center for Internet Security (CIS) benchmarks, the following
+recommendations should be implemented:
+
+• CIS CIS-1.1.1: Ensure mounting of cramfs filesystems is disabled
+  Status: Non-compliant
+  Mitigation: Run: echo "install cramfs /bin/true" >> /etc/modprobe.d/cramfs.conf
+
+• CIS CIS-1.1.2: Ensure mounting of freevxfs filesystems is disabled
+  Status: Non-compliant
+  Mitigation: Run: echo "install freevxfs /bin/true" >> /etc/modprobe.d/freevxfs.conf
+
+• CIS CIS-2.1.1: Ensure time synchronization is in use
+  Status: Non-compliant
+  Mitigation: Install and enable chrony or systemd-timesyncd
+
+• CIS CIS-3.1.1: Ensure IP forwarding is disabled
+  Status: Non-compliant
+  Mitigation: Set net.ipv4.ip_forward = 0 in /etc/sysctl.conf
+
+• CIS CIS-3.2.1: Ensure source routed packets are not accepted
+  Status: Non-compliant
+  Mitigation: Set net.ipv4.conf.all.accept_source_route = 0 in /etc/sysctl.conf
+
+• CIS CIS-4.1.1: Ensure auditing is enabled
+  Status: Non-compliant
+  Mitigation: Install and enable auditd: apt install auditd && systemctl enable auditd
+
+• CIS CIS-4.1.2: Ensure auditd service is enabled
+  Status: Non-compliant
+  Mitigation: Enable auditd: systemctl enable auditd && systemctl start auditd
+
+• CIS CIS-5.1.1: Ensure cron daemon is enabled
+  Status: Non-compliant
+  Mitigation: Enable cron: systemctl enable cron
+
+• CIS CIS-5.2.1: Ensure permissions on /etc/ssh/sshd_config are configured
+  Status: Non-compliant
+  Mitigation: Run: chmod 600 /etc/ssh/sshd_config
+
+• CIS CIS-6.1.1: Ensure permissions on /etc/passwd are configured
+  Status: Non-compliant
+  Mitigation: Run: chmod 644 /etc/passwd
+
+• CIS CIS-6.1.2: Ensure permissions on /etc/passwd- are configured
+  Status: Non-compliant
+  Mitigation: Run: chmod 600 /etc/passwd-
+
+DETAILED FINDINGS:
+----------------------------------------
+
+WARNING FINDINGS:
+------------------------------
+• CIS CIS-1.1.1: Ensure mounting of cramfs filesystems is disabled
+  Description: Non-compliant
+  Recommendation: Run: echo "install cramfs /bin/true" >> /etc/modprobe.d/cramfs.conf
+
+• CIS CIS-1.1.2: Ensure mounting of freevxfs filesystems is disabled
+  Description: Non-compliant
+  Recommendation: Run: echo "install freevxfs /bin/true" >> /etc/modprobe.d/freevxfs.conf
+
+• CIS CIS-2.1.1: Ensure time synchronization is in use
+  Description: Non-compliant
+  Recommendation: Install and enable chrony or systemd-timesyncd
+
+• CIS CIS-3.1.1: Ensure IP forwarding is disabled
+  Description: Non-compliant
+  Recommendation: Set net.ipv4.ip_forward = 0 in /etc/sysctl.conf
+
+• CIS CIS-3.2.1: Ensure source routed packets are not accepted
+  Description: Non-compliant
+  Recommendation: Set net.ipv4.conf.all.accept_source_route = 0 in /etc/sysctl.conf
+
+• CIS CIS-4.1.1: Ensure auditing is enabled
+  Description: Non-compliant
+  Recommendation: Install and enable auditd: apt install auditd && systemctl enable auditd
+
+• CIS CIS-4.1.2: Ensure auditd service is enabled
+  Description: Non-compliant
+  Recommendation: Enable auditd: systemctl enable auditd && systemctl start auditd
+
+• CIS CIS-5.1.1: Ensure cron daemon is enabled
+  Description: Non-compliant
+  Recommendation: Enable cron: systemctl enable cron
+
+• CIS CIS-5.2.1: Ensure permissions on /etc/ssh/sshd_config are configured
+  Description: Non-compliant
+  Recommendation: Run: chmod 600 /etc/ssh/sshd_config
+
+• CIS CIS-6.1.1: Ensure permissions on /etc/passwd are configured
+  Description: Non-compliant
+  Recommendation: Run: chmod 644 /etc/passwd
+
+• CIS CIS-6.1.2: Ensure permissions on /etc/passwd- are configured
+  Description: Non-compliant
+  Recommendation: Run: chmod 600 /etc/passwd-
+
+
+INFO FINDINGS:
+------------------------------
+• Limited sudo access
+  Description: User may have limited sudo privileges
+
+• Cron jobs and timers
+  Description: No system cron jobs or standard cron directories found
+
+• Root partition disk space
+  Description: Free disk space on '/': 174.5 GB
+
+• Kernel version
+  Description: Kernel: 11
+
+• Listening network ports
+  Description: No listening ports discovered or psutil not available
+  Recommendation: Install psutil for improved port detection.
+
+• SSH PermitRootLogin
+  Description: /etc/ssh/sshd_config not found or unreadable
+
+• Sudoers file permissions
+  Description: No writable sudoers files detected
+
+• Check failed
+  Description: Exception running check: list indices must be integers or slices, not str
+
+• World-writable files in system paths
+  Description: No world-writable files found in common system paths
+
+• CIS CIS-2.2.1: Ensure X Window System is not installed
+  Description: Compliant
+
+
+============================================================
+Scan completed successfully.
